@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Bodrum | Ege'nin Kalbinde Lüks Butik Otel</title>
+  <meta name="description" content="Yalıkavak, Bodrum'da Ege Denizi'ne sıfır konumda, özel havuzlu villaları, fine-dining restoranı ve taş hamam spa deneyimiyle Aura Bodrum.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Üst Navigasyon -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Aura Bodrum Ana Sayfa">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M7 18.5C9.5 16 12.5 16 16 18.5C19.5 21 22.5 21 25 18.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          <circle cx="16" cy="11.5" r="2.2" fill="currentColor"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">AURA</span>
+          <span class="brand-sub">BODRUM</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Menü">
+        <a href="#hikayemiz">Felsefemiz</a>
+        <a href="#odalar">Odalar &amp; Süitler</a>
+        <a href="#gastronomi">Gastronomi</a>
+        <a href="#spa">Spa &amp; Hamam</a>
+        <a href="#deneyimler">Deneyimler</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="currency-toggle" role="group" aria-label="Para birimi seçimi">
+          <button type="button" class="currency-btn active" data-currency="TRY">₺ TRY</button>
+          <button type="button" class="currency-btn" data-currency="EUR">€ EUR</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm open-booking-btn">Rezervasyon</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobil Menü -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav class="mobile-nav">
+        <a href="#hikayemiz">Felsefemiz</a>
+        <a href="#odalar">Odalar &amp; Süitler</a>
+        <a href="#gastronomi">Gastronomi</a>
+        <a href="#spa">Spa &amp; Hamam</a>
+        <a href="#deneyimler">Deneyimler</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <div class="currency-toggle">
+          <button type="button" class="currency-btn active" data-currency="TRY">₺ TRY</button>
+          <button type="button" class="currency-btn" data-currency="EUR">€ EUR</button>
+        </div>
+        <button type="button" class="btn btn-primary open-booking-btn">Rezervasyon Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Bölümü -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img src="assets/images/hero.jpg" alt="Aura Bodrum sonsuzluk havuzu ve gün batımında Ege Denizi manzarası" class="hero-img">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">Yalıkavak, Bodrum · Ege Kıyısı</p>
+          <h1>Zamanın Yavaşladığı<br><em>Sakin Bir Kıyı Sığınağı</em></h1>
+          <p class="hero-subtitle">
+            Doğal traverten taşları, asırlık zeytin ağaçları ve sonsuzluk havuzuyla Ege'nin eşsiz maviliğine açılan 24 özel süit ve villa.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#odalar" class="btn btn-ghost">Süitleri Keşfet</a>
+            <a href="#hikayemiz" class="link-arrow">Hikayemiz <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <!-- Hızlı Müsaitlik Arama Çubuğu -->
+        <form class="booking-bar" id="quickBookingForm" aria-label="Hızlı Rezervasyon Arama">
+          <div class="booking-field">
+            <label for="quickCheckIn">Giriş Tarihi</label>
+            <input type="date" id="quickCheckIn" required>
+          </div>
+          <div class="booking-field">
+            <label for="quickCheckOut">Çıkış Tarihi</label>
+            <input type="date" id="quickCheckOut" required>
+          </div>
+          <div class="booking-field">
+            <label for="quickGuests">Misafir</label>
+            <select id="quickGuests">
+              <option value="1">1 Yetişkin</option>
+              <option value="2" selected>2 Yetişkin</option>
+              <option value="3">3 Misafir</option>
+              <option value="4">4 Misafir</option>
+            </select>
+          </div>
+          <div class="booking-field">
+            <label for="quickCategory">Konaklama Tipi</label>
+            <select id="quickCategory">
+              <option value="all">Tümü</option>
+              <option value="suite">Süitler</option>
+              <option value="villa">Özel Havuzlu Villa</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-accent booking-submit">Müsaitlik Ara</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Felsefemiz & İstatistikler -->
+    <section class="section intro-section" id="hikayemiz">
+      <div class="container intro-grid">
+        <div class="intro-heading-col reveal">
+          <p class="section-tag">Aura Felsefesi</p>
+          <h2>Taş, Işık ve Denizin<br><em>Sessiz Uyumu</em></h2>
+        </div>
+
+        <div class="intro-body-col reveal">
+          <p class="lead">
+            Yalıkavak'ın el değmemiş kuzey koyunda konumlanan Aura Bodrum, geleneksel Ege taş işçiliğini çağdaş Akdeniz minimalizmiyle buluşturuyor.
+          </p>
+          <p>
+            Kalabalıktan uzak, yalnızca misafirlerimize ayrılmış özel iskelemiz, yerel üreticilerden ilham alan mutfağımız ve şifalı taş hamam ritüellerimizle her anı kişisel bir sükunete dönüştürüyoruz.
+          </p>
+
+          <div class="stats-strip">
+            <div class="stat-item">
+              <span class="stat-num">24</span>
+              <span class="stat-label">Özel Süit &amp; Villa</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">180 m</span>
+              <span class="stat-label">Özel Kıyı &amp; İskele</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">1.200 m²</span>
+              <span class="stat-label">Spa &amp; Taş Hamam</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">4.9</span>
+              <span class="stat-label">Misafir Puanı</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Odalar & Süitler -->
+    <section class="section rooms-section" id="odalar">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-tag">Konaklama</p>
+            <h2>Odalar &amp; <em>Özel Villalar</em></h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Oda kategorisi filtrele">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">Tümü</button>
+            <button type="button" class="filter-tab" data-filter="suite" role="tab" aria-selected="false">Süitler</button>
+            <button type="button" class="filter-tab" data-filter="villa" role="tab" aria-selected="false">Villalar</button>
+            <button type="button" class="filter-tab" data-filter="sea" role="tab" aria-selected="false">Panoramik Deniz</button>
+          </div>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid">
+          <!-- Oda kartları JS ile dinamik ve erişilebilir şekilde yönetilecek, SEO ve ilk yükleme için statik fallback da mevcut -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Gastronomi -->
+    <section class="section dining-section" id="gastronomi">
+      <div class="container split-feature">
+        <div class="split-media reveal">
+          <div class="media-frame">
+            <img src="assets/images/dining.jpg" alt="Oliva Restoran gün batımında deniz manzaralı akşam yemeği terası" loading="lazy">
+          </div>
+          <div class="floating-caption">
+            <span>Şefin Tadım Menüsü</span>
+            <strong>Tarladan &amp; Denizden Sofraya</strong>
+          </div>
+        </div>
+
+        <div class="split-content reveal">
+          <p class="section-tag">Gastronomi</p>
+          <h2>Ege'nin Saf Lezzetleri<br><em>Oliva Teras'ta</em></h2>
+          <p class="section-desc">
+            Kendi zeytinliğimizden soğuk sıkım yağlar, günlük yakalanan yerel deniz ürünleri ve odun fırınından çıkan ekşi mayalı ekmeklerle mevsimsel bir Akdeniz mutfağı sunuyoruz.
+          </p>
+
+          <div class="menu-tabs" role="tablist" aria-label="Gastronomi menü saatleri">
+            <button type="button" class="menu-tab active" data-menu="breakfast">Ege Kahvaltısı</button>
+            <button type="button" class="menu-tab" data-menu="dinner">Akşam Tadımı</button>
+            <button type="button" class="menu-tab" data-menu="bar">Sunset Bar</button>
+          </div>
+
+          <div class="menu-panel" id="menuPanel">
+            <!-- JS ile güncellenir -->
+          </div>
+
+          <div class="split-actions">
+            <button type="button" class="btn btn-primary open-booking-btn" data-preselect-addon="dinner">Masa &amp; Tadım Ayırt</button>
+            <span class="meta-note">Her gün 07:30 – 23:30 arası açık</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spa & Wellness -->
+    <section class="section spa-section" id="spa">
+      <div class="container split-feature split-reverse">
+        <div class="split-media reveal">
+          <div class="media-frame">
+            <img src="assets/images/spa.jpg" alt="Aura Spa ısıtmalı traverten taş havuz ve mermer hamam" loading="lazy">
+          </div>
+        </div>
+
+        <div class="split-content reveal">
+          <p class="section-tag">Spa &amp; Wellness</p>
+          <h2>Beden ve Zihin İçin<br><em>Antik Arınma</em></h2>
+          <p class="section-desc">
+            Doğal Ege otları, sıcak Marmara mermeri ve sessiz traverten kemerler altında yıl boyu ısıtmalı kapalı havuzumuzda yenilenin.
+          </p>
+
+          <ul class="ritual-list">
+            <li>
+              <div>
+                <strong>Geleneksel Mermer Hamam Ritüeli</strong>
+                <span>60 dk · Kese, zeytinyağlı köpük masajı ve kil maskesi</span>
+              </div>
+              <span class="ritual-badge">En Çok Tercih Edilen</span>
+            </li>
+            <li>
+              <div>
+                <strong>Bodrum Mandalinası &amp; Aromaterapi Masajı</strong>
+                <span>75 dk · Soğuk sıkım narenciye yağlarıyla derin doku terapisi</span>
+              </div>
+              <span class="ritual-badge">İmza Terapi</span>
+            </li>
+            <li>
+              <div>
+                <strong>Gün Doğumu İskele Yogası &amp; Nefes</strong>
+                <span>45 dk · Konaklayan misafirlerimize özel ücretsiz sabah seansı</span>
+              </div>
+              <span class="ritual-badge">Dahil</span>
+            </li>
+          </ul>
+
+          <div class="split-actions">
+            <button type="button" class="btn btn-outline open-booking-btn" data-preselect-addon="spa">Spa Randevusu Ekle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deneyimler -->
+    <section class="section experiences-section" id="deneyimler">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-tag">Özel Deneyimler</p>
+            <h2>Bodrum'u <em>Keşfetmenin</em> Zarif Yolu</h2>
+          </div>
+          <p class="section-header-note">Concierge ekibimiz tüm özel turları konaklamanıza göre kişiselleştirir.</p>
+        </div>
+
+        <div class="experiences-grid">
+          <article class="exp-card reveal">
+            <span class="exp-index">01</span>
+            <h3>Özel Gulet ile Koy Turu</h3>
+            <p>Kaptanlı ahşap teknemizle Orak Adası ve saklı turkuaz koylara gün boyu özel rota, teknede şef ikramı eşliğinde.</p>
+            <span class="exp-meta">Tam Gün · Maks. 8 Misafir</span>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-index">02</span>
+            <h3>Bağbozumu &amp; Şarap Tadımı</h3>
+            <p>Yarımadanın butik organik bağlarına özel araçla transfer, sommelier eşliğinde yerel üzümler ve peynir eşleşmeleri.</p>
+            <span class="exp-meta">3 Saat · İkindi Saati</span>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-index">03</span>
+            <h3>İskelede Özel Kabana</h3>
+            <p>Güneşin batışına kadar size ayrılmış gölgelikli deniz kabanaları, soğuk meyve tabağı ve özel servis butonu.</p>
+            <span class="exp-meta">Gün Boyu · VIP Plaj</span>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-index">04</span>
+            <h3>VIP Havalimanı Transferi</h3>
+            <p>Milas-Bodrum Havalimanı'ndan (BJV) otelimize lüks araç veya tekne ile konforlu ve kesintisiz karşılama.</p>
+            <span class="exp-meta">45 Dakika · 7/24 Hizmet</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Misafir Yorumları -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="section-tag">Misafir Deneyimleri</p>
+          <h2>Aura'da Geçen <em>Unutulmaz Anlar</em></h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card reveal">
+            <div class="stars" aria-label="5 üzerinden 5 yıldız">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Yalıkavak'ta böylesine huzurlu ve mimarisiyle nefes kesen bir yer bulmak büyüleyiciydi. Sonsuzluk havuzundan gün batımını izlemek hafızamıza kazındı."</p>
+            <footer>
+              <strong>Selin &amp; Mert Karahan</strong>
+              <span>İstanbul · Aura Horizon Süit</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card reveal">
+            <div class="stars" aria-label="5 üzerinden 5 yıldız">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Özel havuzlu villadaki mahremiyet, taş hamamdaki masaj ve akşam Oliva Teras'taki taze ahtapot... Her detayıyla kusursuz bir hafta sonu kaçamağıydı."</p>
+            <footer>
+              <strong>Dr. Defne Aksoy</strong>
+              <span>Ankara · Özel Havuzlu Villa</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card reveal">
+            <div class="stars" aria-label="5 üzerinden 5 yıldız">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Sabah yoga seansından özel tekne turuna kadar tüm ekip beklentimizin ötesinde bir zarafetle ilgilendi. Seneye tekrar döneceğiz."</p>
+            <footer>
+              <strong>Kerem Yılmaz</strong>
+              <span>İzmir · Ege Bahçe Süit</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim & Concierge -->
+    <section class="section contact-section" id="iletisim">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="section-tag">İletişim &amp; Konum</p>
+          <h2>Sizi Ağırlamaktan<br><em>Mutluluk Duyarız</em></h2>
+          <p class="section-desc">
+            Özel etkinlikler, grup konaklamaları veya kişiselleştirilmiş seyahat planlaması için concierge ekibimize doğrudan ulaşabilirsiniz.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-label">Adres</span>
+              <p>Tilkiçik Koyu, Yalıkavak Mah. No: 48<br>48990 Bodrum / Muğla, Türkiye</p>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Rezervasyon &amp; Concierge</span>
+              <p>+90 (252) 555 01 48<br>concierge@aurabodrum.com</p>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Giriş / Çıkış Saatleri</span>
+              <p>Giriş: 14:00 sonrası · Çıkış: 12:00 öncesi</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <h3>Concierge'e Mesaj Gönderin</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactName">Adınız Soyadınız</label>
+              <input type="text" id="contactName" placeholder="Örn. Zeynep Demir" required>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">E-posta Adresiniz</label>
+              <input type="email" id="contactEmail" placeholder="ornek@eposta.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Konu</label>
+            <select id="contactSubject">
+              <option value="Özel Rezervasyon Talebi">Özel Rezervasyon Talebi</option>
+              <option value="Tekne &amp; Transfer Organizasyonu">Tekne &amp; Transfer Organizasyonu</option>
+              <option value="Balayı &amp; Kutlama Paketi">Balayı &amp; Kutlama Paketi</option>
+              <option value="Diğer Sorular">Diğer Sorular</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Mesajınız</label>
+            <textarea id="contactMessage" rows="4" placeholder="Seyahat tarihleriniz veya özel istekleriniz hakkında kısaca bilgi verin..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Mesajı Gönder</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M7 18.5C9.5 16 12.5 16 16 18.5C19.5 21 22.5 21 25 18.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            <circle cx="16" cy="11.5" r="2.2" fill="currentColor"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">AURA</span>
+            <span class="brand-sub">BODRUM</span>
+          </div>
+        </div>
+        <p>Ege'nin kalbinde mimari zarafet, doğal sükunet ve zamansız misafirperverlik.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Keşfet</h4>
+        <a href="#hikayemiz">Felsefemiz</a>
+        <a href="#odalar">Odalar &amp; Villalar</a>
+        <a href="#gastronomi">Oliva Restoran</a>
+        <a href="#spa">Spa &amp; Hamam</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Misafir Hizmetleri</h4>
+        <a href="#deneyimler">Gulet Turları</a>
+        <a href="#iletisim">Havalimanı Transferi</a>
+        <a href="#iletisim">Sıkça Sorulan Sorular</a>
+        <button type="button" class="footer-link-btn open-booking-btn">Online Rezervasyon</button>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Sezonluk Bülten</h4>
+        <p>Erken rezervasyon ayrıcalıkları ve yaz takviminden haberdar olun.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="E-posta adresiniz" aria-label="Bülten e-posta adresi" required>
+          <button type="submit" aria-label="Abone ol">&rarr;</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Aura Bodrum Luxury Boutique Hotel. Tüm hakları saklıdır.</p>
+      <div class="footer-legal">
+        <span>KVKK Aydınlatma Metni</span>
+        <span>Sürdürülebilir Turizm Sertifikalı</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Oda Detay Modalı -->
+  <div class="modal-backdrop" id="roomModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+    <div class="modal-card modal-room">
+      <button type="button" class="modal-close" id="closeRoomModal" aria-label="Pencereyi Kapat">&times;</button>
+      <div class="room-modal-body" id="roomModalContent"></div>
+    </div>
+  </div>
+
+  <!-- İnteraktif Rezervasyon Modalı -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card modal-booking">
+      <button type="button" class="modal-close" id="closeBookingModal" aria-label="Rezervasyon Penceresini Kapat">&times;</button>
+
+      <div id="bookingFormContainer">
+        <div class="modal-header">
+          <p class="section-tag">Doğrudan Rezervasyon Avantajı</p>
+          <h2 id="bookingModalTitle">Konaklamanızı <em>Planlayın</em></h2>
+        </div>
+
+        <form id="fullBookingForm" class="booking-modal-grid">
+          <div class="booking-inputs">
+            <div class="form-group">
+              <label for="bookRoomSelect">Oda / Villa Seçimi</label>
+              <select id="bookRoomSelect" required></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookCheckIn">Giriş Tarihi</label>
+                <input type="date" id="bookCheckIn" required>
+              </div>
+              <div class="form-group">
+                <label for="bookCheckOut">Çıkış Tarihi</label>
+                <input type="date" id="bookCheckOut" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookGuests">Misafir Sayısı</label>
+                <select id="bookGuests">
+                  <option value="1">1 Yetişkin</option>
+                  <option value="2" selected>2 Yetişkin</option>
+                  <option value="3">3 Misafir</option>
+                  <option value="4">4 Misafir</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bookName">Ad Soyad</label>
+                <input type="text" id="bookName" placeholder="Örn. Emre Kaya" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookEmail">E-posta</label>
+                <input type="email" id="bookEmail" placeholder="ornek@eposta.com" required>
+              </div>
+              <div class="form-group">
+                <label for="bookPhone">Telefon</label>
+                <input type="tel" id="bookPhone" placeholder="+90 5XX XXX XX XX" required>
+              </div>
+            </div>
+
+            <div class="addons-box">
+              <span class="addons-title">İsteğe Bağlı Ayrıcalıklar</span>
+              <label class="addon-check">
+                <input type="checkbox" name="addon" value="transfer" data-price-try="3800">
+                <span>VIP Havalimanı Transferi (Tek Yön)</span>
+                <strong class="addon-price" data-try="3800"></strong>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" name="addon" value="spa" data-price-try="5200">
+                <span>Çiftler İçin Mermer Hamam &amp; Masaj Paketi</span>
+                <strong class="addon-price" data-try="5200"></strong>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" name="addon" value="dinner" data-price-try="4500">
+                <span>Oliva Teras'ta 5 Aşamalı Şef Tadım Menüsü (2 Kişi)</span>
+                <strong class="addon-price" data-try="4500"></strong>
+              </label>
+            </div>
+          </div>
+
+          <aside class="booking-summary">
+            <h3>Rezervasyon Özeti</h3>
+            <div class="summary-preview" id="summaryRoomPreview"></div>
+            <dl class="summary-breakdown" id="summaryBreakdown"></dl>
+            <div class="summary-total">
+              <span>Toplam Tutar</span>
+              <strong id="summaryTotalPrice">—</strong>
+            </div>
+            <p class="summary-note">Giriş tarihinden 7 gün öncesine kadar ücretsiz iptal ve açık büfe Ege kahvaltısı dahildir.</p>
+            <button type="submit" class="btn btn-accent btn-full">Rezervasyonu Onayla</button>
+          </aside>
+        </form>
+      </div>
+
+      <div id="bookingSuccessContainer" class="booking-success" hidden>
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <p class="section-tag">Rezervasyon Talebiniz Alındı</p>
+        <h2>Sizi Bodrum'da <em>Bekliyoruz</em></h2>
+        <p id="bookingSuccessText"></p>
+        <div class="booking-code-pill">
+          <span>Rezervasyon Referans Kodu</span>
+          <strong id="bookingRefCode">AUR-2026-0000</strong>
+        </div>
+        <button type="button" class="btn btn-primary" id="doneBookingBtn">Siteye Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
